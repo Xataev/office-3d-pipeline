@@ -1,21 +1,21 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Shot list — Office 3D</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Project checklist — Office 3D</title>
 <style>
 *{box-sizing:border-box}body{--blue:#204fea;--rule:#ced3dd;margin:0;background:#fafaf7;color:#181c22;font:16px/1.5 Arial,sans-serif}header{border-bottom:1px solid var(--rule)}main,nav{width:min(90%,1220px);margin:auto}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}nav{height:78px}a,button{font:bold 14px Arial;color:var(--blue);text-decoration:none;cursor:pointer}nav a:first-child{font-size:21px;color:#181c22;letter-spacing:-1px}main{padding:50px 0 90px}small{font:bold 12px monospace;letter-spacing:1.3px;text-transform:uppercase;color:var(--blue)}h1{font-size:clamp(54px,6vw,88px);letter-spacing:-.065em;line-height:1;margin:16px 0}h1 span,#total{color:var(--blue)}p{color:#545d6b;margin:8px 0 20px}h2{font-size:25px;letter-spacing:-.04em;margin:0 0 16px}button{padding:10px 0;border:0;background:none}button:hover,a:hover{text-decoration:underline}.outline,.primary{border:1px solid;border-radius:5px;padding:14px 18px}.primary{background:var(--blue);color:white}section{border-top:1px solid var(--rule);padding:26px 0;margin-top:10px}label{display:grid;gap:6px;font-size:14px;font-weight:bold;min-width:0}input,textarea{width:100%;min-width:0;border:1px solid #bbc1cc;border-radius:5px;background:white;padding:11px;font:16px/1.4 Arial;color:inherit}input:focus,textarea:focus{outline:2px solid var(--blue)}.fields,.area{display:grid;gap:16px;align-items:end}.fields{grid-template-columns:2fr 1.3fr 1fr}.address{grid-column:span 2}.area{grid-template-columns:1.4fr 110px 2fr 65px;margin-top:15px}.floor{border:1px solid var(--rule);border-left:3px solid var(--blue);padding:22px 24px 10px;margin:0 0 16px;background:white}.floor>.row label{flex:1;max-width:320px}.area input{background:#f8f9fc}.remove{color:#626874;font-weight:400}.floor>.row:last-child{margin-top:12px}.summary{background:#eaf0ff;padding:22px 26px;margin:16px 0 28px;border-radius:6px}#total{font-size:26px;letter-spacing:-1px}#status,#hint{font-size:14px;overflow-wrap:anywhere}#status{font-weight:bold;color:var(--blue)}#fallback{min-height:210px}#notes{resize:vertical}.foot{margin-top:22px}.buttons{display:flex;gap:12px;flex-wrap:wrap}
 @media(max-width:760px){.fields,.area{grid-template-columns:1fr 100px;gap:12px}.fields label,.area label:nth-child(3){grid-column:1/-1}.area{border-top:1px solid var(--rule);padding-top:15px}.area button{grid-column:2;justify-self:end;padding:0}.floor{padding:16px}.summary{padding:16px}main{padding-top:28px}.row{gap:8px}.floor>.row label{min-width:140px}.buttons{width:100%}.buttons button{flex:auto}}
+.fields{grid-template-columns:2fr 3fr}.refs,.refs label{display:flex;align-items:center;gap:10px}.refs{flex-wrap:wrap;gap:12px 28px}.refs input{width:19px;height:19px;accent-color:var(--blue);margin:0}.refs label{cursor:pointer}.embedded header,.embedded main>small,.embedded h1{display:none}.embedded main{padding:0 0 8px;width:93%}.embedded section{padding:16px 0;margin:0}.embedded h2{font-size:20px;margin:0 0 10px}.embedded p{font-size:14px;margin:6px 0 14px}.embedded .summary{margin:0 0 16px;padding:12px 18px}.embedded #total{font-size:21px}.embedded .floor{padding:14px 16px 6px}
 </style></head>
-<body><header><nav><a href="./">Office 3D<span style="color:#204fea">.</span></a><a href="./#workflow">← Back to workflow</a></nav></header>
-<main><small>Design brief &nbsp; / &nbsp; Visualisation</small><h1>Shot list<span>.</span></h1>
-<p>Tell us which spaces to show. Each camera represents one still image.</p>
+<body><script>if(window.self!==window.top)document.body.classList.add("embedded")</script><header><nav><a href="./">Office 3D<span style="color:#204fea">.</span></a><a href="./#workflow">← Back to workflow</a></nav></header>
+<main><small>Design brief &nbsp; / &nbsp; Visualisation</small><h1>Project checklist<span>.</span></h1>
+
 <form id="brief">
 <section><h2>01 &nbsp; Project details</h2><div class="fields">
 <label>Project name<input id="project" required maxlength="100" placeholder="Project name"></label>
-<label>Designer<input id="designer" required autocomplete="name" maxlength="90" placeholder="Your name"></label>
-<label>Due date (optional)<input id="due" type="date"></label>
-<label class="address">Building address<input id="address" required maxlength="220" placeholder="Building, street and town or city"></label>
-<label>Postcode<input id="postcode" required maxlength="20" placeholder="e.g. EC1A 1BB" style="text-transform:uppercase"></label></div></section>
-<section><h2>02 &nbsp; Floors &amp; areas</h2><div id="floors"></div><button class="outline" id="add" type="button">+ Add floor</button></section>
+<label>Building address and postcode<input id="address" required maxlength="240" placeholder="Building, street, town or city and postcode"></label></div></section>
+<section><h2>02 &nbsp; Reference material</h2><p>Tick what’s available. Attach files or share links when you send the email.</p>
+<div class="refs"><label><input type="checkbox" id="photos"> Site photos</label><label><input type="checkbox" id="survey"> Site survey</label><label><input type="checkbox" id="mood"> Mood images (optional)</label></div></section>
+<section><h2>03 &nbsp; Shot list</h2><p>Add the areas to show on each floor. Each camera represents one still image.</p><div id="floors"></div><button class="outline" id="add" type="button">+ Add floor</button></section>
 <div class="summary row" aria-live="polite"><b id="counts"></b><strong id="total"></strong></div>
-<section><h2>03 &nbsp; Review &amp; send</h2><label>Additional notes (optional)<textarea id="notes" rows="3" maxlength="2000" placeholder="Priorities, reference views or anything to avoid"></textarea></label>
+<section>
 <p id="hint">Review the draft in your email app and send it to <b>serghei.cataev@ais-interiors.com</b>. This page does not store or submit your project details.</p>
 <div class="row foot"><button type="button" class="remove" id="clear">Clear form</button><div class="buttons"><button class="outline" type="submit" value="download">Download CSV</button><button class="primary" type="submit" value="email">Create email draft ↗</button></div></div>
 <p id="status" role="status"></p><div id="backup" hidden><label>Complete shot list<textarea readonly id="fallback"></textarea></label><button type="button" id="copy">Copy brief</button></div>
@@ -57,9 +57,9 @@ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('fallback'
 $('brief').onsubmit=e=>{
  e.preventDefault()
  for(const i of all($('brief'),'input[required]'))if(!i.value.trim()){i.setCustomValidity('Please enter a value.');i.reportValidity();return}
- const meta=[val('project'),val('designer'),val('address'),val('postcode').toUpperCase(),val('due')]
- const headers=['Project','Designer','Building address','Postcode','Due date']
- const csv=[[...headers,'Floor','Area','Cameras','View notes','Project notes']]
+ const meta=[val('project'),val('address'),...['photos','survey','mood'].map(id=>$(id).checked?'Available':'Not indicated')]
+ const headers=['Project','Building address and postcode','Site photos','Site survey','Mood images']
+ const csv=[[...headers,'Floor','Area','Cameras','View notes']]
  const lines=headers.map((h,i)=>meta[i]?h+' — '+meta[i]:'').filter(Boolean)
  lines.push('', $('counts').textContent+'  /  '+$('total').textContent)
  for(const f of all($('floors'),'.floor')){
@@ -68,14 +68,14 @@ $('brief').onsubmit=e=>{
  for(const a of all(f,'.area')){
  const [room,qty,view]=all(a,'input').map(i=>i.value.trim())
  lines.push('• '+room+' — '+plural(Number(qty),'camera')+(view?' — '+view:''))
- csv.push([...meta,floor,room,qty,view,val('notes')])
+ csv.push([...meta,floor,room,qty,view])
  }}
- if(val('notes'))lines.push('','Notes',val('notes'))
+
  if(e.submitter?.value==='download'){
  const esc=x=>'"'+(/^[=+@-]/.test(x)?"'":'')+x.replaceAll('"','""')+'"'
  const link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['\ufeff'+csv.map(r=>r.map(esc).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));link.download='Shot-list-'+meta[0].replace(/[^a-z0-9-]/gi,'_')+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);return
  }
- const body=lines.join('\r\n'),base='mailto:serghei.cataev@ais-interiors.com?subject='+encodeURIComponent('Shot list — '+meta[0])+'&body=',url=base+encodeURIComponent(body)
+ const body=lines.join('\r\n'),base='mailto:serghei.cataev@ais-interiors.com?subject='+encodeURIComponent('Project checklist and shot list — '+meta[0])+'&body=',url=base+encodeURIComponent(body)
  $('fallback').value=body;$('backup').hidden=false
  const long=url.length>1800
  $('status').textContent=long?'Long brief — copy the complete list below into the email or attach the CSV before sending.':'Send from your email app. If it did not open, copy the brief below.'
